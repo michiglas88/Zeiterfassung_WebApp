@@ -3782,5 +3782,15 @@
     "start": "15:15",
     "ende": "15:30",
     "minutes": 15
+  },
+  {
+    "id": "e17969149534601sobm",
+    "datum": "2026-12-10",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation /Entwicklung Lay/Logo",
+    "start": "15:30",
+    "ende": "16:15",
+    "minutes": 45
   }
 ]
