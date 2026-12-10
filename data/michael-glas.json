@@ -3422,5 +3422,345 @@
     "start": "09:15",
     "ende": "14:30",
     "minutes": 315
+  },
+  {
+    "id": "e1795619140487t5uy4",
+    "datum": "2026-11-25",
+    "kunde": "26117215",
+    "auftrag": "SKA",
+    "taetigkeit": "Relunche Kreation/Entwicklung",
+    "start": "14:30",
+    "ende": "16:00",
+    "minutes": 90
+  },
+  {
+    "id": "e1795682806333hqp33",
+    "datum": "2026-11-26",
+    "kunde": "26117215",
+    "auftrag": "SKA",
+    "taetigkeit": "Kreation/Entwicklung",
+    "start": "07:30",
+    "ende": "09:45",
+    "minutes": 135
+  },
+  {
+    "id": "e1795684833090jzmrk",
+    "datum": "2026-11-26",
+    "kunde": "Spar",
+    "auftrag": "26117200",
+    "taetigkeit": "Korrekturen",
+    "start": "09:45",
+    "ende": "10:30",
+    "minutes": 45
+  },
+  {
+    "id": "e1795704947196jykhn",
+    "datum": "2026-11-26",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation/Entwicklung",
+    "start": "10:30",
+    "ende": "16:30",
+    "minutes": 360
+  },
+  {
+    "id": "e1795762014267juqx0",
+    "datum": "2026-11-27",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Arbeitsorganisation / Zeiten schreiben",
+    "start": "07:30",
+    "ende": "07:45",
+    "minutes": 15
+  },
+  {
+    "id": "e1795780431384qa2p5",
+    "datum": "2026-11-27",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "07:45",
+    "ende": "13:00",
+    "minutes": 315
+  },
+  {
+    "id": "e17960326003091wbr2",
+    "datum": "2026-11-30",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "08:30",
+    "ende": "09:15",
+    "minutes": 45
+  },
+  {
+    "id": "e1796032667674essw5",
+    "datum": "2026-11-30",
+    "kunde": "Lions",
+    "auftrag": "26117187",
+    "taetigkeit": "Einleger Prog Aufbau",
+    "start": "09:15",
+    "ende": "11:00",
+    "minutes": 105
+  },
+  {
+    "id": "e1796035398291k4tvm",
+    "datum": "2026-11-30",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "11:00",
+    "ende": "11:30",
+    "minutes": 30
+  },
+  {
+    "id": "e1796035416386wxshn",
+    "datum": "2026-11-30",
+    "kunde": "Lions",
+    "auftrag": "26117187",
+    "taetigkeit": "Einleger Prog Aufbau",
+    "start": "11:30",
+    "ende": "11:45",
+    "minutes": 15
+  },
+  {
+    "id": "e1796042138824xl25z",
+    "datum": "2026-11-30",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "11:45",
+    "ende": "12:30",
+    "minutes": 45
+  },
+  {
+    "id": "e1796042164511rt12b",
+    "datum": "2026-11-30",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Lunch-Meeting",
+    "start": "12:30",
+    "ende": "13:00",
+    "minutes": 30
+  },
+  {
+    "id": "e1796046584623ziin0",
+    "datum": "2026-11-30",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "13:00",
+    "ende": "13:30",
+    "minutes": 30
+  },
+  {
+    "id": "e1796046606588qw0kj",
+    "datum": "2026-11-30",
+    "kunde": "Lions",
+    "auftrag": "26117187",
+    "taetigkeit": "Korrektur / Druck / Schneiden",
+    "start": "13:30",
+    "ende": "15:00",
+    "minutes": 90
+  },
+  {
+    "id": "e17960547953219ychw",
+    "datum": "2026-11-30",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "15:00",
+    "ende": "17:15",
+    "minutes": 135
+  },
+  {
+    "id": "e1796112492927d8oa7",
+    "datum": "2026-12-01",
+    "kunde": "Arzt",
+    "auftrag": "",
+    "taetigkeit": "a.H. bei Arzt",
+    "start": "08:00",
+    "ende": "08:40",
+    "minutes": 40
+  },
+  {
+    "id": "e1796140204720emkmf",
+    "datum": "2026-12-01",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "09:10",
+    "ende": "16:40",
+    "minutes": 450
+  },
+  {
+    "id": "e1796140259930iu3fj",
+    "datum": "2026-12-01",
+    "kunde": "KR",
+    "auftrag": "26117216",
+    "taetigkeit": "Tele Korrekturen",
+    "start": "16:45",
+    "ende": "17:00",
+    "minutes": 15
+  },
+  {
+    "id": "e1796200993076njhyq",
+    "datum": "2026-12-02",
+    "kunde": "KR",
+    "auftrag": "26117216",
+    "taetigkeit": "Korrektur Layout",
+    "start": "07:30",
+    "ende": "09:45",
+    "minutes": 135
+  },
+  {
+    "id": "e1796202053505zm0k9",
+    "datum": "2026-12-02",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "09:45",
+    "ende": "10:00",
+    "minutes": 15
+  },
+  {
+    "id": "e17962029057221ojwm",
+    "datum": "2026-12-02",
+    "kunde": "KR",
+    "auftrag": "26117216",
+    "taetigkeit": "Druck-PDF Erstellung",
+    "start": "10:00",
+    "ende": "10:15",
+    "minutes": 15
+  },
+  {
+    "id": "e1796225647459mke0h",
+    "datum": "2026-12-02",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "10:15",
+    "ende": "16:30",
+    "minutes": 375
+  },
+  {
+    "id": "e1796281178642t87wi",
+    "datum": "2026-12-03",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Orga/Zeiten schreiben",
+    "start": "07:30",
+    "ende": "08:00",
+    "minutes": 30
+  },
+  {
+    "id": "e1796310780345gkrsb",
+    "datum": "2026-12-03",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung",
+    "start": "08:00",
+    "ende": "16:15",
+    "minutes": 495
+  },
+  {
+    "id": "e1796366171752lle2i",
+    "datum": "2026-12-03",
+    "kunde": "EGC",
+    "auftrag": "26117204",
+    "taetigkeit": "Tele Sandra",
+    "start": "16:15",
+    "ende": "16:30",
+    "minutes": 15
+  },
+  {
+    "id": "e1796373257665hf1j7",
+    "datum": "2026-12-04",
+    "kunde": "EGC",
+    "auftrag": "26117204",
+    "taetigkeit": "Farbkorrektur",
+    "start": "07:30",
+    "ende": "09:30",
+    "minutes": 120
+  },
+  {
+    "id": "e17963812594736d26e",
+    "datum": "2026-12-04",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung Logo",
+    "start": "09:30",
+    "ende": "11:45",
+    "minutes": 135
+  },
+  {
+    "id": "e179638791265111bii",
+    "datum": "2026-12-04",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung Logo",
+    "start": "11:45",
+    "ende": "13:30",
+    "minutes": 105
+  },
+  {
+    "id": "e17966416128997z33q",
+    "datum": "2026-12-08",
+    "kunde": "FEIERTAG",
+    "auftrag": "",
+    "taetigkeit": "Mariä Empfängnis",
+    "start": "08:00",
+    "ende": "16:00",
+    "minutes": 480
+  },
+  {
+    "id": "e1796824053690ak06s",
+    "datum": "2026-12-09",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Arbeitsorganisation/Zeiten schreiben",
+    "start": "07:30",
+    "ende": "08:00",
+    "minutes": 30
+  },
+  {
+    "id": "e1796824077429xnpf6",
+    "datum": "2026-12-09",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung Logo",
+    "start": "08:00",
+    "ende": "09:30",
+    "minutes": 90
+  },
+  {
+    "id": "e1796824111568v0dgu",
+    "datum": "2026-12-09",
+    "kunde": "Spar",
+    "auftrag": "26117200",
+    "taetigkeit": "Korrektur",
+    "start": "09:30",
+    "ende": "10:00",
+    "minutes": 30
+  },
+  {
+    "id": "e1796824125452xgvdk",
+    "datum": "2026-12-09",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Besprechung",
+    "start": "10:00",
+    "ende": "11:00",
+    "minutes": 60
+  },
+  {
+    "id": "e17968303847101gz0u",
+    "datum": "2026-12-09",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation / Entwicklung Lay",
+    "start": "11:00",
+    "ende": "16:30",
+    "minutes": 330
   }
 ]
