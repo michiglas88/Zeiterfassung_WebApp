@@ -262,6 +262,7 @@
   }
 
   tbody tr.sick-row td:not(.total-cell){ background: var(--minus-bg); }
+  tbody tr.za-row td:not(.total-cell){ background: #fbf0d6; }
 
   .wd-hint{ color: var(--accent); font-weight: 600; }
 
@@ -387,6 +388,7 @@
   <nav class="tabs">
     <button class="tab-btn active" data-tab="zeit">Zeiterfassung</button>
     <button class="tab-btn" data-tab="auswertung">Auswertung</button>
+    <button class="tab-btn" data-tab="auszug">Auszug</button>
     <button class="tab-btn" data-tab="daten">Daten &amp; Sicherung</button>
   </nav>
 
@@ -422,7 +424,7 @@
         <button type="submit" class="primary">Eintragen</button>
       </form>
       <div class="form-error" id="formError">Endzeit muss nach der Startzeit liegen.</div>
-      <div class="form-hint">Mindestens eines der Felder Kunde, Auftrag oder Tätigkeit muss ausgefüllt sein. Für Krankheitstage als Tätigkeit „Krank“ eintragen.</div>
+      <div class="form-hint">Mindestens eines der Felder Kunde, Auftrag oder Tätigkeit muss ausgefüllt sein. Für Krankheitstage als Tätigkeit „Krank“, für Zeitausgleich „Zeitausgleich“ eintragen.</div>
     </div>
 
     <div class="card" style="padding:0; overflow-x:auto;">
@@ -455,7 +457,7 @@
         <div class="label">Aktueller Stand Überstundenkonto</div>
         <div class="value" id="balanceValue">0:00 h</div>
       </div>
-      <div class="label" id="balanceContext">Basis: 40:00 h / Woche</div>
+      <div class="label" id="balanceContext">Basis: 40:00 h / Woche · Zeitausgleich wird abgezogen</div>
     </div>
 
     <div class="card">
@@ -483,6 +485,30 @@
       <div class="empty-state" id="emptyStateSick">Noch keine Krankheitstage erfasst.</div>
     </div>
 
+    <div class="card">
+      <div class="balance-card">
+        <div>
+          <div class="label">Zeitausgleich genommen (gesamt)</div>
+          <div class="value" id="zaValue">0:00 h</div>
+        </div>
+        <div class="label" id="zaYears"></div>
+      </div>
+      <div class="sick-hint">Einträge mit der Tätigkeit „Zeitausgleich“ werden vom Überstundenkonto abgezogen und hier aufgelistet. Die Zeit zählt zur Wochenarbeitszeit (wie ein normaler Arbeitstag), der Abzug erfolgt zusätzlich in der Spalte „Zeitausgleich“.</div>
+      <div id="zaTableWrap" style="overflow-x:auto; margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Datum</th>
+              <th>KW</th>
+              <th class="num">Entnommen</th>
+            </tr>
+          </thead>
+          <tbody id="zaTableBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyStateZa">Noch kein Zeitausgleich erfasst.</div>
+    </div>
+
     <div class="card" style="padding:0; overflow-x:auto;">
       <table>
         <thead>
@@ -491,6 +517,7 @@
             <th>Zeitraum</th>
             <th class="num">Wochenarbeitszeit</th>
             <th class="num">Differenz zu 40 h</th>
+            <th class="num">Zeitausgleich</th>
             <th class="num">Saldo kumuliert</th>
             <th class="num">Krank</th>
           </tr>
@@ -498,6 +525,69 @@
         <tbody id="weekTableBody"></tbody>
       </table>
       <div class="empty-state" id="emptyStateWeeks">Sobald Zeiten erfasst sind, erscheint hier deine Wochenübersicht.</div>
+    </div>
+  </section>
+
+  <!-- TAB: Auszug (Filter) -->
+  <section class="panel" id="panel-auszug">
+
+    <div class="card">
+      <h2>Filter</h2>
+      <p class="card-sub">Filtert deine Einträge nach Jobnummer (Suche im Feld „Auftrag“) und/oder Kunde (Textsuche). Sind beide Felder gefüllt, müssen beide zutreffen.</p>
+      <div class="settings-grid">
+        <div class="field">
+          <label for="x-job">Jobnummer (mind. 8-stellig)</label>
+          <input type="text" id="x-job" inputmode="numeric" placeholder="z. B. 24051234">
+        </div>
+        <div class="field">
+          <label for="x-kunde">Kunde (Textsuche)</label>
+          <input type="text" id="x-kunde" placeholder="z. B. Müller">
+        </div>
+      </div>
+      <div class="form-hint" id="x-hint"></div>
+      <div class="btn-row">
+        <button class="ghost" id="x-reset">Filter zurücksetzen</button>
+        <button class="primary" id="x-pdf">Auszug als PDF</button>
+      </div>
+    </div>
+
+    <div class="card balance-card">
+      <div>
+        <div class="label">Gesamtarbeitszeit im Auszug</div>
+        <div class="value" id="x-total">0:00 h</div>
+      </div>
+      <div class="label" id="x-count"></div>
+    </div>
+
+    <div class="card" style="padding:0; overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Kunde</th>
+            <th>Auftrag</th>
+            <th>Tätigkeit</th>
+            <th>Start</th>
+            <th>Ende</th>
+            <th class="num">Zeit</th>
+          </tr>
+        </thead>
+        <tbody id="x-body"></tbody>
+      </table>
+      <div class="empty-state" id="x-empty">Noch kein Auszug. Gib oben eine Jobnummer oder einen Kunden ein.</div>
+    </div>
+
+    <div class="card" id="x-groups-card" style="padding:0; overflow-x:auto; display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th>Summe je Auftrag</th>
+            <th>Kunde</th>
+            <th class="num">Zeit</th>
+          </tr>
+        </thead>
+        <tbody id="x-groups"></tbody>
+      </table>
     </div>
   </section>
 
@@ -657,6 +747,10 @@
   function fmtDateWd(iso){
     return weekdayShort(iso) + ' ' + fmtDate(iso);
   }
+  // Zeitausgleich: Tätigkeit beginnt mit "Zeitausgleich"
+  function isZaEntry(e){
+    return /^\s*zeitausgleich/i.test(e.taetigkeit || '');
+  }
   // Krankheitstag: Tätigkeit beginnt mit "Krank" (z. B. "Krank", "Krankenstand")
   function isSickEntry(e){
     return /^\s*krank/i.test(e.taetigkeit || '');
@@ -694,13 +788,18 @@
     });
 
     const sickDates = new Set(sorted.filter(isSickEntry).map(e => e.datum));
+    const zaByDate = {};
+    sorted.filter(isZaEntry).forEach(e => {
+      zaByDate[e.datum] = (zaByDate[e.datum] || 0) + e.minutes;
+    });
 
     const weekTotals = {};
     Object.keys(dayTotals).forEach(datum => {
       const wi = isoWeekInfo(datum);
-      if(!weekTotals[wi.key]) weekTotals[wi.key] = { minutes: 0, sickDays: 0, year: wi.year, week: wi.week, monday: wi.monday, sunday: wi.sunday };
+      if(!weekTotals[wi.key]) weekTotals[wi.key] = { minutes: 0, sickDays: 0, zaMinutes: 0, year: wi.year, week: wi.week, monday: wi.monday, sunday: wi.sunday };
       weekTotals[wi.key].minutes += dayTotals[datum];
       if(sickDates.has(datum)) weekTotals[wi.key].sickDays += 1;
+      weekTotals[wi.key].zaMinutes += zaByDate[datum] || 0;
     });
 
     return { sorted, dayTotals, weekTotals };
@@ -713,8 +812,9 @@
     return weekKeys.map(key => {
       const w = weekTotals[key];
       const diff = w.minutes - WEEK_BASE_MIN;
-      cumulative += diff;
-      return { ...w, key, diff, cumulative };
+      const za = w.zaMinutes || 0;
+      cumulative += diff - za;
+      return { ...w, key, diff, za, cumulative };
     });
   }
 
@@ -747,6 +847,7 @@
       const tr = document.createElement('tr');
       if(isNewWeekGroup) tr.classList.add('week-start');
       if(isSickEntry(e)) tr.classList.add('sick-row');
+      if(isZaEntry(e)) tr.classList.add('za-row');
 
       tr.innerHTML = `
         <td>${isNewDayGroup ? fmtDateWd(e.datum) : ''}</td>
@@ -797,6 +898,7 @@
         <td>${fmtDateShort(row.monday)} – ${fmtDateShort(row.sunday)}</td>
         <td class="num">${fmtDur(row.minutes)}</td>
         <td class="num"><span class="pill ${diffPillClass}">${row.diff >= 0 ? '+' : ''}${fmtDur(row.diff)}</span></td>
+        <td class="num">${row.za ? '-' + fmtDur(row.za) : '–'}</td>
         <td class="num"><span class="pill ${cumPillClass}">${row.cumulative >= 0 ? '+' : ''}${fmtDur(row.cumulative)}</span></td>
         <td class="num">${row.sickDays ? row.sickDays : '–'}</td>
       `;
@@ -853,10 +955,127 @@
     });
   }
 
+  // ---------- Rendering: Zeitausgleich ----------
+  function renderZa(){
+    const { sorted } = computeGrouped();
+    const zaByDate = {};
+    sorted.filter(isZaEntry).forEach(e => {
+      zaByDate[e.datum] = (zaByDate[e.datum] || 0) + e.minutes;
+    });
+
+    const dates = Object.keys(zaByDate).sort().reverse();
+    const body = document.getElementById('zaTableBody');
+    body.innerHTML = '';
+
+    const total = dates.reduce((sum, d) => sum + zaByDate[d], 0);
+    document.getElementById('zaValue').textContent = fmtDur(total);
+
+    const byYear = {};
+    dates.forEach(d => { const y = d.slice(0,4); byYear[y] = (byYear[y] || 0) + zaByDate[d]; });
+    const yearText = Object.keys(byYear).sort().reverse().map(y => y + ': ' + fmtDur(byYear[y])).join(' · ');
+    document.getElementById('zaYears').textContent =
+      dates.length ? dates.length + (dates.length === 1 ? ' Tag' : ' Tage') + (yearText ? ' · ' + yearText : '') : '';
+
+    document.getElementById('emptyStateZa').style.display = dates.length ? 'none' : 'block';
+    document.getElementById('zaTableWrap').style.display = dates.length ? 'block' : 'none';
+
+    dates.forEach(d => {
+      const wi = isoWeekInfo(d);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${fmtDateWd(d)}</td>
+        <td>KW ${wi.week} / ${wi.year}</td>
+        <td class="num">${fmtDur(zaByDate[d])}</td>
+      `;
+      body.appendChild(tr);
+    });
+  }
+
+  // ---------- Filter / Auszug ----------
+  function computeExtract(){
+    const job = document.getElementById('x-job').value.trim();
+    const kunde = document.getElementById('x-kunde').value.trim();
+    const { sorted } = computeGrouped();
+    if(!job && !kunde) return { job, kunde, active: false, rows: [], total: 0 };
+    const j = job.toLowerCase();
+    const k = kunde.toLowerCase();
+    const rows = sorted.filter(e =>
+      (!j || (e.auftrag || '').toLowerCase().indexOf(j) !== -1) &&
+      (!k || (e.kunde || '').toLowerCase().indexOf(k) !== -1)
+    );
+    const total = rows.reduce((sum, e) => sum + e.minutes, 0);
+    return { job, kunde, active: true, rows, total };
+  }
+
+  function groupByAuftrag(rows){
+    const map = {};
+    rows.forEach(e => {
+      const key = (e.auftrag || '').trim() || '(ohne Auftrag)';
+      if(!map[key]) map[key] = { auftrag: key, kunden: [], minutes: 0 };
+      map[key].minutes += e.minutes;
+      const kn = (e.kunde || '').trim();
+      if(kn && map[key].kunden.indexOf(kn) === -1) map[key].kunden.push(kn);
+    });
+    return Object.keys(map).sort().map(k => map[k]);
+  }
+
+  function renderExtract(){
+    const ex = computeExtract();
+    const body = document.getElementById('x-body');
+    const groupsBody = document.getElementById('x-groups');
+    const hint = document.getElementById('x-hint');
+    body.innerHTML = '';
+    groupsBody.innerHTML = '';
+
+    let hintText = '';
+    if(!ex.active){
+      hintText = 'Bitte Jobnummer und/oder Kunde eingeben, um einen Auszug zu erstellen.';
+    }else if(ex.job && /^\d+$/.test(ex.job) && ex.job.length < 8){
+      hintText = 'Hinweis: Jobnummern haben mindestens 8 Stellen – aktuell wird nach einer Teilnummer gesucht.';
+    }
+    hint.textContent = hintText;
+
+    document.getElementById('x-total').textContent = fmtDur(ex.total);
+    document.getElementById('x-count').textContent =
+      ex.active ? ex.rows.length + (ex.rows.length === 1 ? ' Eintrag' : ' Einträge') : '';
+
+    const empty = document.getElementById('x-empty');
+    empty.textContent = ex.active ? 'Keine Einträge zu diesem Filter gefunden.' : 'Noch kein Auszug. Gib oben eine Jobnummer oder einen Kunden ein.';
+    empty.style.display = ex.rows.length ? 'none' : 'block';
+
+    ex.rows.forEach(e => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${fmtDateWd(e.datum)}</td>
+        <td class="job-cell">${escapeHtml(e.kunde || '')}</td>
+        <td class="job-cell">${escapeHtml(e.auftrag || '')}</td>
+        <td class="job-cell">${escapeHtml(e.taetigkeit || '')}</td>
+        <td>${e.start}</td>
+        <td>${e.ende}</td>
+        <td class="num">${fmtDur(e.minutes)}</td>
+      `;
+      body.appendChild(tr);
+    });
+
+    const groups = groupByAuftrag(ex.rows);
+    document.getElementById('x-groups-card').style.display = groups.length ? 'block' : 'none';
+    groups.forEach(g => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${escapeHtml(g.auftrag)}</td>
+        <td class="job-cell">${escapeHtml(g.kunden.join(', '))}</td>
+        <td class="num total-cell">${fmtDur(g.minutes)}</td>
+      `;
+      groupsBody.appendChild(tr);
+    });
+  }
+
   function renderAll(){
     renderEntryTable();
     renderWeekTable();
     renderSick();
+    renderZa();
+    renderExtract();
     populateWeekSelect();
   }
 
@@ -1213,14 +1432,15 @@
       fmtDateShort(r.monday) + ' – ' + fmtDateShort(r.sunday),
       fmtDur(r.minutes),
       (r.diff >= 0 ? '+' : '') + fmtDur(r.diff),
+      r.za ? '-' + fmtDur(r.za) : '–',
       (r.cumulative >= 0 ? '+' : '') + fmtDur(r.cumulative),
       r.sickDays ? String(r.sickDays) : '–'
     ]);
 
     doc.autoTable({
       startY: y2 + 8,
-      head: [['KW','Zeitraum','Wochenarbeitszeit','Differenz zu 40h','Saldo kumuliert','Krank']],
-      body: weekTableRows.length ? weekTableRows : [['–','–','–','–','–','–']],
+      head: [['KW','Zeitraum','Wochenarbeitszeit','Differenz zu 40h','Zeitausgleich','Saldo kumuliert','Krank']],
+      body: weekTableRows.length ? weekTableRows : [['–','–','–','–','–','–','–']],
       styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 4 },
       headStyles: { fillColor: [43,69,112], textColor: 255 },
       alternateRowStyles: { fillColor: [246,244,238] }
@@ -1237,9 +1457,11 @@
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.text('Krankheitstage ' + (selectedWeekKey === 'all' ? '(gesamt)' : '(diese Woche)') + ': ' + sickCount, 40, y3 + 16);
+    const zaSum = shownWeekRows.reduce((sum, r) => sum + (r.za || 0), 0);
+    doc.text('Zeitausgleich ' + (selectedWeekKey === 'all' ? '(gesamt)' : '(diese Woche)') + ': ' + fmtDur(zaSum), 40, y3 + 30);
 
     // ---------- Unterschriftenfeld ----------
-    let ySig = y3 + 62;
+    let ySig = y3 + 76;
     if(ySig > 760){ doc.addPage(); ySig = 60; }
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
@@ -1282,6 +1504,91 @@
     if(name && (pathInput.value.trim() === '' || pathInput.value.trim() === 'data/stundenzettel.json')){
       pathInput.value = 'data/' + slugify(name) + '.json';
     }
+  });
+
+  // ---------- Auszug: Eingaben und PDF ----------
+  document.getElementById('x-job').addEventListener('input', renderExtract);
+  document.getElementById('x-kunde').addEventListener('input', renderExtract);
+  document.getElementById('x-reset').addEventListener('click', () => {
+    document.getElementById('x-job').value = '';
+    document.getElementById('x-kunde').value = '';
+    renderExtract();
+  });
+
+  document.getElementById('x-pdf').addEventListener('click', () => {
+    const ex = computeExtract();
+    const hint = document.getElementById('x-hint');
+    if(!ex.active || ex.rows.length === 0){
+      hint.textContent = 'Kein Auszug vorhanden – bitte zuerst einen Filter mit Treffern setzen.';
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const staffName = loadStaffName();
+    const filterParts = [];
+    if(ex.job) filterParts.push('Jobnummer: ' + ex.job);
+    if(ex.kunde) filterParts.push('Kunde: ' + ex.kunde);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.text('Auszug', 40, 42);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.text('Mitarbeiter/in: ' + (staffName || '–'), 40, 58);
+    doc.text('Filter: ' + filterParts.join(' · '), 40, 72);
+    doc.text('Erstellt am ' + new Date().toLocaleDateString('de-AT'), 40, 86);
+
+    let lastDate = null;
+    const bodyRows = ex.rows.map(e => {
+      const isNewDay = e.datum !== lastDate;
+      lastDate = e.datum;
+      return [
+        isNewDay ? fmtDateWd(e.datum) : '',
+        e.kunde || '',
+        e.auftrag || '',
+        e.taetigkeit || '',
+        e.start,
+        e.ende,
+        fmtDur(e.minutes)
+      ];
+    });
+
+    doc.autoTable({
+      startY: 100,
+      head: [['Datum','Kunde','Auftrag','Tätigkeit','Start','Ende','Zeit']],
+      body: bodyRows,
+      styles: { font: 'helvetica', fontSize: 8, cellPadding: 3 },
+      columnStyles: {
+        0: { cellWidth: 70 }, 1: { cellWidth: 80 }, 2: { cellWidth: 70 }, 3: { cellWidth: 'auto' },
+        4: { cellWidth: 34 }, 5: { cellWidth: 34 }, 6: { cellWidth: 46 }
+      },
+      headStyles: { fillColor: [43,69,112], textColor: 255 },
+      alternateRowStyles: { fillColor: [246,244,238] }
+    });
+
+    let y = doc.lastAutoTable.finalY + 24;
+    if(y > 760){ doc.addPage(); y = 50; }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.text('Gesamtarbeitszeit (gefiltert): ' + fmtDur(ex.total) + '  ·  ' + ex.rows.length + (ex.rows.length === 1 ? ' Eintrag' : ' Einträge'), 40, y);
+
+    const groups = groupByAuftrag(ex.rows);
+    if(groups.length){
+      let y2 = y + 20;
+      if(y2 > 700){ doc.addPage(); y2 = 50; }
+      doc.autoTable({
+        startY: y2,
+        head: [['Summe je Auftrag','Kunde','Zeit']],
+        body: groups.map(g => [g.auftrag, g.kunden.join(', '), fmtDur(g.minutes)]),
+        styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 4 },
+        headStyles: { fillColor: [43,69,112], textColor: 255 },
+        alternateRowStyles: { fillColor: [246,244,238] }
+      });
+    }
+
+    const nameSlug = staffName ? slugify(staffName) : 'unbenannt';
+    const filterSlug = slugify((ex.job + ' ' + ex.kunde).trim()) || 'filter';
+    doc.save('auszug_' + nameSlug + '_' + filterSlug + '.pdf');
   });
 
   // ---------- Init ----------
