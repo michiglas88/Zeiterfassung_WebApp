@@ -533,7 +533,7 @@
 
     <div class="card">
       <h2>Filter</h2>
-      <p class="card-sub">Filtert deine Einträge nach Jobnummer (Suche im Feld „Auftrag“) und/oder Kunde (Textsuche). Sind beide Felder gefüllt, müssen beide zutreffen.</p>
+      <p class="card-sub">Filtert deine Einträge nach Jobnummer (Suche im Feld „Auftrag“), Kunde (Textsuche) und/oder Zeitraum. Sind mehrere Felder gefüllt, müssen alle zutreffen.</p>
       <div class="settings-grid">
         <div class="field">
           <label for="x-job">Jobnummer (mind. 8-stellig)</label>
@@ -542,6 +542,16 @@
         <div class="field">
           <label for="x-kunde">Kunde (Textsuche)</label>
           <input type="text" id="x-kunde" placeholder="z. B. Müller">
+        </div>
+      </div>
+      <div class="settings-grid" style="margin-top:14px;">
+        <div class="field">
+          <label for="x-von">Zeitraum von</label>
+          <input type="date" id="x-von">
+        </div>
+        <div class="field">
+          <label for="x-bis">Zeitraum bis</label>
+          <input type="date" id="x-bis">
         </div>
       </div>
       <div class="form-hint" id="x-hint"></div>
@@ -574,7 +584,7 @@
         </thead>
         <tbody id="x-body"></tbody>
       </table>
-      <div class="empty-state" id="x-empty">Noch kein Auszug. Gib oben eine Jobnummer oder einen Kunden ein.</div>
+      <div class="empty-state" id="x-empty">Noch kein Auszug. Gib oben eine Jobnummer, einen Kunden oder einen Zeitraum ein.</div>
     </div>
 
     <div class="card" id="x-groups-card" style="padding:0; overflow-x:auto; display:none;">
@@ -995,16 +1005,26 @@
   function computeExtract(){
     const job = document.getElementById('x-job').value.trim();
     const kunde = document.getElementById('x-kunde').value.trim();
+    const von = document.getElementById('x-von').value;
+    const bis = document.getElementById('x-bis').value;
     const { sorted } = computeGrouped();
-    if(!job && !kunde) return { job, kunde, active: false, rows: [], total: 0 };
+    if(!job && !kunde && !von && !bis) return { job, kunde, von, bis, active: false, rows: [], total: 0 };
     const j = job.toLowerCase();
     const k = kunde.toLowerCase();
     const rows = sorted.filter(e =>
       (!j || (e.auftrag || '').toLowerCase().indexOf(j) !== -1) &&
-      (!k || (e.kunde || '').toLowerCase().indexOf(k) !== -1)
+      (!k || (e.kunde || '').toLowerCase().indexOf(k) !== -1) &&
+      (!von || e.datum >= von) &&
+      (!bis || e.datum <= bis)
     );
     const total = rows.reduce((sum, e) => sum + e.minutes, 0);
-    return { job, kunde, active: true, rows, total };
+    return { job, kunde, von, bis, active: true, rows, total };
+  }
+
+  function periodText(von, bis){
+    if(von && bis) return fmtDate(von) + ' – ' + fmtDate(bis);
+    if(von) return 'ab ' + fmtDate(von);
+    return 'bis ' + fmtDate(bis);
   }
 
   function groupByAuftrag(rows){
@@ -1029,7 +1049,9 @@
 
     let hintText = '';
     if(!ex.active){
-      hintText = 'Bitte Jobnummer und/oder Kunde eingeben, um einen Auszug zu erstellen.';
+      hintText = 'Bitte Jobnummer, Kunde und/oder Zeitraum eingeben, um einen Auszug zu erstellen.';
+    }else if(ex.von && ex.bis && ex.von > ex.bis){
+      hintText = 'Das Von-Datum liegt nach dem Bis-Datum – so gibt es keine Treffer.';
     }else if(ex.job && /^\d+$/.test(ex.job) && ex.job.length < 8){
       hintText = 'Hinweis: Jobnummern haben mindestens 8 Stellen – aktuell wird nach einer Teilnummer gesucht.';
     }
@@ -1040,7 +1062,7 @@
       ex.active ? ex.rows.length + (ex.rows.length === 1 ? ' Eintrag' : ' Einträge') : '';
 
     const empty = document.getElementById('x-empty');
-    empty.textContent = ex.active ? 'Keine Einträge zu diesem Filter gefunden.' : 'Noch kein Auszug. Gib oben eine Jobnummer oder einen Kunden ein.';
+    empty.textContent = ex.active ? 'Keine Einträge zu diesem Filter gefunden.' : 'Noch kein Auszug. Gib oben eine Jobnummer, einen Kunden oder einen Zeitraum ein.';
     empty.style.display = ex.rows.length ? 'none' : 'block';
 
     ex.rows.forEach(e => {
@@ -1509,9 +1531,13 @@
   // ---------- Auszug: Eingaben und PDF ----------
   document.getElementById('x-job').addEventListener('input', renderExtract);
   document.getElementById('x-kunde').addEventListener('input', renderExtract);
+  document.getElementById('x-von').addEventListener('input', renderExtract);
+  document.getElementById('x-bis').addEventListener('input', renderExtract);
   document.getElementById('x-reset').addEventListener('click', () => {
     document.getElementById('x-job').value = '';
     document.getElementById('x-kunde').value = '';
+    document.getElementById('x-von').value = '';
+    document.getElementById('x-bis').value = '';
     renderExtract();
   });
 
@@ -1528,6 +1554,7 @@
     const filterParts = [];
     if(ex.job) filterParts.push('Jobnummer: ' + ex.job);
     if(ex.kunde) filterParts.push('Kunde: ' + ex.kunde);
+    if(ex.von || ex.bis) filterParts.push('Zeitraum: ' + periodText(ex.von, ex.bis));
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
@@ -1587,7 +1614,7 @@
     }
 
     const nameSlug = staffName ? slugify(staffName) : 'unbenannt';
-    const filterSlug = slugify((ex.job + ' ' + ex.kunde).trim()) || 'filter';
+    const filterSlug = slugify((ex.job + ' ' + ex.kunde + ' ' + ex.von + ' ' + ex.bis).trim()) || 'filter';
     doc.save('auszug_' + nameSlug + '_' + filterSlug + '.pdf');
   });
 
