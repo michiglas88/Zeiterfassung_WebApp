@@ -3812,5 +3812,15 @@
     "start": "07:30",
     "ende": "13:45",
     "minutes": 375
+  },
+  {
+    "id": "e1797260381508kj5zz",
+    "datum": "2026-12-14",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Kreation/Bildrechereche Bildwelt",
+    "start": "07:30",
+    "ende": "11:15",
+    "minutes": 225
   }
 ]
