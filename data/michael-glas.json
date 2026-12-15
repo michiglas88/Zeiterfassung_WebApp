@@ -3852,5 +3852,15 @@
     "start": "07:30",
     "ende": "12:00",
     "minutes": 270
+  },
+  {
+    "id": "e1797344772573nhx8t",
+    "datum": "2026-12-15",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Zeitenzettel Fehlender NAme",
+    "start": "12:00",
+    "ende": "12:30",
+    "minutes": 30
   }
 ]
