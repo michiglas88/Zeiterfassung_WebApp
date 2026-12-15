@@ -3862,5 +3862,15 @@
     "start": "12:00",
     "ende": "12:30",
     "minutes": 30
+  },
+  {
+    "id": "e1797344786447155eq",
+    "datum": "2026-12-15",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Ausarbeitung Layout Vorschläge",
+    "start": "12:00",
+    "ende": "15:30",
+    "minutes": 210
   }
 ]
