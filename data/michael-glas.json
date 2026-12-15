@@ -3842,5 +3842,15 @@
     "start": "13:15",
     "ende": "16:00",
     "minutes": 165
+  },
+  {
+    "id": "e17973161284096fe8z",
+    "datum": "2026-12-14",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Besprechung",
+    "start": "11:30",
+    "ende": "12:30",
+    "minutes": 60
   }
 ]
