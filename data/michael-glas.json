@@ -3932,5 +3932,15 @@
     "start": "10:30",
     "ende": "11:30",
     "minutes": 60
+  },
+  {
+    "id": "e1797419453806kh5x4",
+    "datum": "2026-12-16",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Einarbeitung Scotts",
+    "start": "09:45",
+    "ende": "10:30",
+    "minutes": 45
   }
 ]
