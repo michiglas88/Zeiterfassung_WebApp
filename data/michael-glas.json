@@ -3902,5 +3902,15 @@
     "start": "09:00",
     "ende": "09:15",
     "minutes": 15
+  },
+  {
+    "id": "e1797410676325yngsd",
+    "datum": "2026-12-16",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Besprechung",
+    "start": "09:15",
+    "ende": "09:45",
+    "minutes": 30
   }
 ]
