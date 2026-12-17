@@ -3982,5 +3982,15 @@
     "start": "07:30",
     "ende": "09:30",
     "minutes": 120
+  },
+  {
+    "id": "e1797498332988yikfl",
+    "datum": "2026-12-17",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Ausarbeitung Lay. / Bildbearbeitung / Präsentation",
+    "start": "07:30",
+    "ende": "10:15",
+    "minutes": 165
   }
 ]
