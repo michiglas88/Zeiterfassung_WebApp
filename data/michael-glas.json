@@ -3992,5 +3992,15 @@
     "start": "10:15",
     "ende": "16:30",
     "minutes": 375
+  },
+  {
+    "id": "e1797593834955qs9xo",
+    "datum": "2026-12-18",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Einarbeitung Scotts Schulungs-Arbeit",
+    "start": "07:30",
+    "ende": "13:00",
+    "minutes": 330
   }
 ]
