@@ -4022,5 +4022,15 @@
     "start": "10:30",
     "ende": "11:00",
     "minutes": 30
+  },
+  {
+    "id": "e1797852806099phybw",
+    "datum": "2026-12-21",
+    "kunde": "SKA",
+    "auftrag": "26117215",
+    "taetigkeit": "Finaliesierung Lay. Vorschläge",
+    "start": "11:00",
+    "ende": "12:30",
+    "minutes": 90
   }
 ]
