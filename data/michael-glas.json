@@ -4102,5 +4102,15 @@
     "start": "10:30",
     "ende": "15:30",
     "minutes": 300
+  },
+  {
+    "id": "e1797949808682i1ost",
+    "datum": "2026-12-23",
+    "kunde": "Test",
+    "auftrag": "",
+    "taetigkeit": "",
+    "start": "07:30",
+    "ende": "12:00",
+    "minutes": 270
   }
 ]
