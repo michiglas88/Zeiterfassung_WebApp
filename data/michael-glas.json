@@ -4062,5 +4062,15 @@
     "start": "07:30",
     "ende": "12:00",
     "minutes": 270
+  },
+  {
+    "id": "e1797921451011kxj6i",
+    "datum": "2026-12-24",
+    "kunde": "Urlaub",
+    "auftrag": "",
+    "taetigkeit": "",
+    "start": "07:30",
+    "ende": "15:30",
+    "minutes": 480
   }
 ]
