@@ -4042,5 +4042,15 @@
     "start": "12:30",
     "ende": "16:00",
     "minutes": 210
+  },
+  {
+    "id": "e17979213971000r7fh",
+    "datum": "2026-12-22",
+    "kunde": "Test",
+    "auftrag": "",
+    "taetigkeit": "",
+    "start": "07:30",
+    "ende": "14:00",
+    "minutes": 390
   }
 ]
