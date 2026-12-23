@@ -4092,5 +4092,15 @@
     "start": "08:00",
     "ende": "16:00",
     "minutes": 480
+  },
+  {
+    "id": "e1798023185329x04qu",
+    "datum": "2026-12-25",
+    "kunde": "Feiertag",
+    "auftrag": "",
+    "taetigkeit": "",
+    "start": "08:00",
+    "ende": "16:00",
+    "minutes": 480
   }
 ]
