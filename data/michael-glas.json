@@ -4132,5 +4132,15 @@
     "start": "08:00",
     "ende": "16:00",
     "minutes": 480
+  },
+  {
+    "id": "e17980232290440cz7n",
+    "datum": "2026-12-31",
+    "kunde": "Betriebsurlaub",
+    "auftrag": "",
+    "taetigkeit": "",
+    "start": "08:00",
+    "ende": "16:00",
+    "minutes": 480
   }
 ]
