@@ -4212,5 +4212,15 @@
     "start": "10:45",
     "ende": "17:45",
     "minutes": 420
+  },
+  {
+    "id": "e1798623150403pjwfw",
+    "datum": "2026-12-30",
+    "kunde": "TEst",
+    "auftrag": "",
+    "taetigkeit": "",
+    "start": "07:00",
+    "ende": "08:00",
+    "minutes": 60
   }
 ]
