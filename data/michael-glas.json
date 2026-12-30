@@ -4182,5 +4182,15 @@
     "start": "07:30",
     "ende": "12:30",
     "minutes": 300
+  },
+  {
+    "id": "e17986216952285lvwq",
+    "datum": "2026-12-23",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "Besprechung",
+    "start": "12:30",
+    "ende": "13:00",
+    "minutes": 30
   }
 ]
