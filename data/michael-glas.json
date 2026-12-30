@@ -4192,5 +4192,15 @@
     "start": "12:30",
     "ende": "13:00",
     "minutes": 30
+  },
+  {
+    "id": "e1798621778684ay1un",
+    "datum": "2026-12-30",
+    "kunde": "INTERN",
+    "auftrag": "",
+    "taetigkeit": "JOURNAL DIENST",
+    "start": "09:45",
+    "ende": "10:45",
+    "minutes": 60
   }
 ]
